@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>💗 For You Munni</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+}
+
+/* Pages */
+.page {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  color: white;
+}
+
+.active {
+  display: flex;
+}
+
+/* Buttons */
+button {
+  padding: 12px 25px;
+  margin: 10px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+#yesBtn {
+  background: #ff2e63;
+  color: white;
+  transition: transform 0.3s ease;
+}
+
+#noBtn {
+  background: white;
+  color: black;
+}
+
+/* Letter box */
+.letter-box {
+  background: white;
+  color: black;
+  padding: 25px;
+  width: 75%;
+  border-radius: 15px;
+  display: none;
+  animation: open 1s ease forwards;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+@keyframes open {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Canvas FX */
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <h1>I have a tiny question for you... 🥹💗</h1>
+  <button onclick="next()">Next</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+  <h1>Will you FOREVER be mine munni 🥹?</h1>
+  <div>
+    <button id="yesBtn" onclick="yes()">YES 💖</button>
+    <button id="noBtn" onclick="no()">NO 😭</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+  <h1>You just made me the happiest girl ever 🥹💗</h1>
+  <h2>lysmmmm 💕</h2>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+  <div class="letter-box" id="letter">
+
+    <h2>💌 FOR YOU MUNNI 💗</h2>
+
+    <p>
+      Omzeeee munnni 😛💋 lysmmmmmmmm 😻<br><br>
+
+      The day we started talking I didn't know I was gonna fall this deeply in love with you 🥹💋<br><br>
+
+      I want you to know you can come to me whenever the world feels heavy 🥹🥀<br>
+      I will always be here for you no matter what 🥹💗<br><br>
+
+      I just wanna make you the happiest you have ever been 🥹😻<br>
+      I miss you sooo muchhh 😭💗<br><br>
+
+      I love you more than words can explain 😩💞<br>
+      You are always on my mind 🥹✨<br>
+      You're only mine munni 🥹💋<br><br>
+
+      <b>FOR YOU 💗:</b><br><br>
+
+      If you were the moon, I would be the closest star ✨<br>
+      If you were the sky, I would be every light 💫<br>
+      If you were the ocean, I would be every wave 🌊<br>
+      If you were the night, I would be your stars 🌙<br>
+      If you were a dream, I would never wake up 💭<br>
+      If you were my world, I'd choose you always 🥹💞
+    </p>
+
+  </div>
+</div>
+
+<canvas id="fx"></canvas>
+
+<script>
+
+let size = 1;
+
+function next(){
+  document.getElementById("p1").classList.remove("active");
+  document.getElementById("p2").classList.add("active");
+}
+
+function no(){
+  size += 0.35;
+  document.getElementById("yesBtn").style.transform = `scale(${size})`;
+}
+
+function yes(){
+  document.getElementById("p2").classList.remove("active");
+  document.getElementById("p3").classList.add("active");
+
+  startFX();
+
+  setTimeout(() => {
+    document.getElementById("p3").classList.remove("active");
+    document.getElementById("p4").classList.add("active");
+    document.getElementById("letter").style.display = "block";
+  }, 2500);
+}
+
+/* 🎆 FIREWORKS + CONFETTI */
+const canvas = document.getElementById("fx");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function startFX(){
+  for(let i=0;i<250;i++){
+    particles.push({
+      x: Math.random()*canvas.width,
+      y: 0,
+      speed: Math.random()*6+2,
+      color: ["#fff","#ff69b4","#ff1493","#ffd1dc"][Math.floor(Math.random()*4)]
+    });
+  }
+  animate();
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  particles.forEach(p=>{
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,4,0,Math.PI*2);
+    ctx.fill();
+    p.y += p.speed;
+  });
+
+  requestAnimationFrame(animate);
+}
+
+</script>
+
+</body>
+</html>
