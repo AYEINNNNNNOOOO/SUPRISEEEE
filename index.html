@@ -2,257 +2,455 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>💗 For Munni</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💗 For You Munni</title>
 
 <style>
-body {
+* {
   margin: 0;
-  font-family: Arial;
-  background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
   overflow: hidden;
+  background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+  min-height: 100vh;
 }
 
 /* Pages */
 .page {
   display: none;
   height: 100vh;
+  width: 100vw;
   justify-content: center;
   align-items: center;
   flex-direction: column;
   text-align: center;
   color: white;
+  position: absolute;
+  top: 0;
+  left: 0;
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .active {
   display: flex;
+  z-index: 10;
+}
+
+/* Headings */
+h1 {
+  font-size: 48px;
+  margin-bottom: 40px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+  animation: bounce 1s ease infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+p {
+  font-size: 20px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+  max-width: 600px;
 }
 
 /* Buttons */
 button {
-  padding: 12px 25px;
-  margin: 10px;
-  font-size: 18px;
+  padding: 15px 35px;
+  margin: 15px;
+  font-size: 20px;
   border: none;
-  border-radius: 12px;
+  border-radius: 25px;
   cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
 }
 
 #yesBtn {
   background: #ff2e63;
   color: white;
-  transition: transform 0.3s ease;
+}
+
+#yesBtn:hover {
+  background: #ff1744;
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(255, 46, 99, 0.4);
 }
 
 #noBtn {
   background: white;
-  color: black;
-}
-
-/* 💌 Envelope */
-.envelope {
-  width: 180px;
-  height: 120px;
-  background: #ff4d6d;
-  position: relative;
-  cursor: pointer;
-  border-radius: 10px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: white;
+  color: #ff2e63;
   font-weight: bold;
-  animation: float 2s infinite ease-in-out;
 }
 
-.flap {
+#noBtn:hover {
+  background: #ffe0ec;
+  transform: scale(0.95);
+}
+
+.button-container {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Letter Box */
+.letter-box {
+  background: white;
+  color: #333;
+  padding: 40px;
+  width: 85%;
+  max-width: 700px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  animation: openLetter 1s ease forwards;
+  max-height: 70vh;
+  overflow-y: auto;
+  text-align: left;
+}
+
+@keyframes openLetter {
+  from { 
+    transform: scale(0.3) rotateY(90deg);
+    opacity: 0;
+  }
+  to { 
+    transform: scale(1) rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+.letter-box h2 {
+  color: #ff2e63;
+  margin-bottom: 20px;
+  font-size: 32px;
+}
+
+.letter-box p {
+  font-size: 16px;
+  margin-bottom: 15px;
+  line-height: 2;
+  text-align: center;
+}
+
+/* Hearts Animation */
+.heart {
   position: absolute;
-  top: 0;
-  width: 0;
-  height: 0;
-  border-left: 90px solid transparent;
-  border-right: 90px solid transparent;
-  border-bottom: 70px solid #ff2e63;
-  transform-origin: top;
-  transition: 0.6s;
-}
-
-.envelope.open .flap {
-  transform: rotateX(180deg);
+  color: #ff2e63;
+  font-size: 30px;
+  animation: float 3s infinite;
+  pointer-events: none;
 }
 
 @keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
-  100% { transform: translateY(0px); }
+  0% {
+    transform: translateY(100vh) translateX(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(100px) scale(0);
+    opacity: 0;
+  }
 }
 
-/* 💌 Letter */
-.letter-box {
-  display: none;
+/* Confetti */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: #ff2e63;
+  pointer-events: none;
+  animation: confettiFall 3s ease-out forwards;
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+  width: 90%;
+  max-width: 900px;
+}
+
+.gallery-item {
   background: white;
-  color: black;
-  padding: 25px;
-  width: 80%;
+  padding: 20px;
   border-radius: 15px;
-  max-height: 70vh;
-  overflow-y: auto;
-  animation: pop 1s ease forwards;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  animation: slideUp 0.6s ease forwards;
+  opacity: 0;
 }
 
-@keyframes pop {
-  from { transform: scale(0.3); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+@keyframes slideUp {
+  from { 
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
-/* Canvas */
-canvas {
-  position: absolute;
-  top: 0;
-  left: 0;
+.gallery-item:nth-child(1) { animation-delay: 0.2s; }
+.gallery-item:nth-child(2) { animation-delay: 0.4s; }
+.gallery-item:nth-child(3) { animation-delay: 0.6s; }
+.gallery-item:nth-child(4) { animation-delay: 0.8s; }
+
+.gallery-item h3 {
+  color: #ff2e63;
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.gallery-item p {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+
+  p {
+    font-size: 16px;
+  }
+
+  button {
+    padding: 12px 25px;
+    font-size: 16px;
+  }
+
+  .letter-box {
+    width: 90%;
+    padding: 20px;
+  }
+
+  .letter-box h2 {
+    font-size: 24px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- PAGE 1 -->
+<!-- PAGE 1: THE QUESTION -->
 <div class="page active" id="p1">
   <h1>I have a tiny question for you... 🥹💗</h1>
-  <button onclick="next()">Next</button>
+  <p style="font-size: 24px; margin-top: 40px;">Will you be mine?</p>
+  <div class="button-container">
+    <button id="yesBtn">Yes 💕</button>
+    <button id="noBtn">No</button>
+  </div>
 </div>
 
-<!-- PAGE 2 -->
+<!-- PAGE 2: NO BUTTON RESPONSE -->
 <div class="page" id="p2">
-  <h1>Will you FOREVER be mine munni 🥹?</h1>
-  <div>
-    <button id="yesBtn" onclick="yes()">YES 💖</button>
-    <button id="noBtn" onclick="no()">NO 😭</button>
-  </div>
+  <h1>You selected NO 😭</h1>
+  <p>But honestly, you don't have a choice! 😏💗</p>
+  <p style="font-size: 18px;">The YES button was the only right answer anyway...</p>
+  <button onclick="showPage(1)">Go Back</button>
 </div>
 
-<!-- PAGE 3 -->
+<!-- PAGE 3: YES RESPONSE -->
 <div class="page" id="p3">
-  <h1>You just made me the happiest girl ever 🥹💗</h1>
-  <h2>lysmmmm 💕</h2>
+  <h1>YES!!! 🎉💗✨</h1>
+  <p>I knew it! You're the best! 💕</p>
+  <p style="font-size: 24px; margin-top: 40px;">Let me show you something special...</p>
+  <button onclick="showPage(4)" style="margin-top: 50px;">Next 💌</button>
 </div>
 
-<!-- PAGE 4 ENVELOPE -->
+<!-- PAGE 4: LETTER -->
 <div class="page" id="p4">
-
-  <div class="envelope" id="envelope" onclick="openLetter()">
-    💌 Tap to open
-    <div class="flap"></div>
+  <div class="letter-box">
+    <h2>💌 My Letter to You 💌</h2>
+    <p>Dear Munni,</p>
+    <p>I wanted to take a moment to tell you something important. You mean the world to me, and I wanted to express my feelings in a way that felt special.</p>
+    <p>Every moment with you is a treasure. Your smile makes my day brighter, and your presence brings so much joy into my life.</p>
+    <p>I appreciate everything about you - your kindness, your humor, the way you light up any room, and how you make me feel like the luckiest person alive.</p>
+    <p>I want to be by your side through all the beautiful moments life has to offer. You're not just someone I care about; you're everything to me.</p>
+    <p>Thank you for being YOU. Thank you for accepting my feelings. This is just the beginning of something truly magical.</p>
+    <p style="margin-top: 30px; font-weight: bold;">Forever yours,</p>
+    <p style="font-weight: bold;">Your Special Someone 💕</p>
   </div>
+  <button onclick="showPage(5)" style="margin-top: 30px;">More... 💕</button>
+</div>
 
-  <div class="letter-box" id="letter">
+<!-- PAGE 5: SPECIAL REASONS -->
+<div class="page" id="p5">
+  <h1>Reasons Why I Love You 💗</h1>
+  <div class="gallery">
+    <div class="gallery-item">
+      <h3>✨ Your Smile</h3>
+      <p>The way you smile makes everything feel right in the world.</p>
+    </div>
+    <div class="gallery-item">
+      <h3>🎵 Your Laugh</h3>
+      <p>Your laughter is music to my ears and makes my heart so happy.</p>
+    </div>
+    <div class="gallery-item">
+      <h3>💪 Your Strength</h3>
+      <p>The way you face challenges with courage inspires me every day.</p>
+    </div>
+    <div class="gallery-item">
+      <h3>🌟 Your Soul</h3>
+      <p>Your kind heart and beautiful spirit are truly one of a kind.</p>
+    </div>
+  </div>
+  <button onclick="showPage(6)" style="margin-top: 50px;">The End... Or is it? 💫</button>
+</div>
 
-    <h2>💌 FOR YOU MUNNI 💗</h2>
-
-    <p>
-      Omzeeee munnni 😛💋 lysmmmmmmmm 😻<br><br>
-
-      The day we started talking I didn't know I would fall this deeply in love with you 🥹💗<br><br>
-
-      You can always come to me when the world feels heavy 🥹💞<br>
-      I will always be here for you no matter what 💖<br><br>
-
-      I just want to make you the happiest girl ever 🥹😻<br>
-      I miss you sooo muchhh 😭💗<br><br>
-
-      I love you more than words can explain 🥹💞<br>
-      You are always on my mind ✨<br>
-      You are my munni forever 🥹💋<br><br>
-
-      <b>FOR YOU 💗:</b><br><br>
-
-      If you were the moon, I would be your closest star ✨<br>
-      If you were the sky, I would be every light 💫<br>
-      If you were the ocean, I would be every wave 🌊<br>
-      If you were the night, I would be soft stars 🌙<br>
-      If you were a dream, I would never wake up 💭<br>
-      If you were my world, I would choose you always 🥹💞
-    </p>
-
+<!-- PAGE 6: FINAL PAGE -->
+<div class="page" id="p6">
+  <h1>Be My Valentine Forever? 💕✨</h1>
+  <p style="font-size: 22px; margin-top: 40px;">I promise to love and cherish you always...</p>
+  <p style="font-size: 20px;">🌹 Will you make me the happiest person by saying YES again? 🌹</p>
+  <div class="button-container">
+    <button id="finalYesBtn">Yes, Forever! 💕</button>
+    <button id="finalNoBtn">Maybe Later</button>
   </div>
 </div>
 
-<canvas id="fx"></canvas>
+<!-- PAGE 7: CELEBRATION -->
+<div class="page" id="p7">
+  <h1>🎉 YOU SAID YES! 🎉</h1>
+  <p style="font-size: 28px; margin-top: 40px;">I'm the luckiest person alive! 💕</p>
+  <p>This is just the beginning of our beautiful story together...</p>
+  <p style="margin-top: 50px; font-size: 24px;">💗 I love you so much! 💗</p>
+  <button onclick="location.reload()" style="margin-top: 50px;">Start Over ✨</button>
+</div>
 
 <script>
-
-let size = 1;
-
-/* PAGE FLOW */
-function next(){
-  document.getElementById("p1").classList.remove("active");
-  document.getElementById("p2").classList.add("active");
-}
-
-/* NO → YES grows */
-function no(){
-  size += 0.4;
-  document.getElementById("yesBtn").style.transform = `scale(${size})`;
-}
-
-/* YES → fireworks */
-function yes(){
-  document.getElementById("p2").classList.remove("active");
-  document.getElementById("p3").classList.add("active");
-
-  startFX();
-
-  setTimeout(() => {
-    document.getElementById("p3").classList.remove("active");
-    document.getElementById("p4").classList.add("active");
-  }, 2500);
-}
-
-/* 💌 ENVELOPE OPEN */
-function openLetter(){
-  document.getElementById("envelope").classList.add("open");
-
-  setTimeout(() => {
-    document.getElementById("envelope").style.display = "none";
-    document.getElementById("letter").style.display = "block";
-  }, 800);
-}
-
-/* 🎆 FIREWORKS */
-const canvas = document.getElementById("fx");
-const ctx = canvas.getContext("2d");
-
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-
-let particles = [];
-
-function startFX(){
-  for(let i=0;i<300;i++){
-    particles.push({
-      x: Math.random()*canvas.width,
-      y: 0,
-      speed: Math.random()*6+2,
-      color: ["#fff","#ff69b4","#ff1493","#ffd1dc","#ff4d6d"][Math.floor(Math.random()*5)]
-    });
+function showPage(pageNum) {
+  // Hide all pages
+  const pages = document.querySelectorAll('.page');
+  pages.forEach(page => page.classList.remove('active'));
+  
+  // Show selected page
+  const selectedPage = document.getElementById('p' + pageNum);
+  if (selectedPage) {
+    selectedPage.classList.add('active');
+    
+    // Trigger celebration on final yes
+    if (pageNum === 7) {
+      celebrateWin();
+    }
   }
-  animate();
 }
 
-function animate(){
-  ctx.clearRect(0,0,canvas.width,canvas.height);
+// NO button - runs away
+document.getElementById('noBtn').addEventListener('click', function() {
+  this.style.position = 'absolute';
+  const randomX = Math.random() * (window.innerWidth - 100);
+  const randomY = Math.random() * (window.innerHeight - 100);
+  this.style.left = randomX + 'px';
+  this.style.top = randomY + 'px';
+  
+  createHeart(window.innerWidth / 2, window.innerHeight / 2);
+});
 
-  particles.forEach(p=>{
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.arc(p.x,p.y,4,0,Math.PI*2);
-    ctx.fill();
-    p.y += p.speed;
-  });
+// YES button
+document.getElementById('yesBtn').addEventListener('click', function() {
+  celebrateWin();
+  showPage(3);
+});
 
-  requestAnimationFrame(animate);
+// Final NO button
+document.getElementById('finalNoBtn').addEventListener('click', function() {
+  this.style.position = 'absolute';
+  const randomX = Math.random() * (window.innerWidth - 150);
+  const randomY = Math.random() * (window.innerHeight - 150);
+  this.style.left = randomX + 'px';
+  this.style.top = randomY + 'px';
+});
+
+// Final YES button
+document.getElementById('finalYesBtn').addEventListener('click', function() {
+  celebrateWin();
+  showPage(7);
+});
+
+// Create floating hearts
+function createHeart(x, y) {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.textContent = '💗';
+  heart.style.left = x + 'px';
+  heart.style.top = y + 'px';
+  document.body.appendChild(heart);
+  
+  setTimeout(() => heart.remove(), 3000);
 }
 
+// Celebration with confetti and hearts
+function celebrateWin() {
+  // Create multiple hearts
+  for (let i = 0; i < 20; i++) {
+    setTimeout(() => {
+      const randomX = Math.random() * window.innerWidth;
+      const randomY = window.innerHeight;
+      createHeart(randomX, randomY);
+    }, i * 100);
+  }
+  
+  // Create confetti
+  for (let i = 0; i < 50; i++) {
+    setTimeout(() => {
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti';
+      confetti.style.left = Math.random() * window.innerWidth + 'px';
+      confetti.style.top = '-10px';
+      confetti.style.background = Math.random() > 0.5 ? '#ff2e63' : '#ff69b4';
+      confetti.style.animation = `confettiFall ${2 + Math.random() * 1}s ease-out forwards`;
+      confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+      document.body.appendChild(confetti);
+      
+      setTimeout(() => confetti.remove(), 3000);
+    }, i * 50);
+  }
+}
+
+// Mouse follow effect for romantic touch
+document.addEventListener('mousemove', function(e) {
+  if (Math.random() > 0.98) {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.textContent = '💕';
+    heart.style.left = e.clientX + 'px';
+    heart.style.top = e.clientY + 'px';
+    heart.style.fontSize = '15px';
+    heart.style.animation = `float ${2}s infinite`;
+    document.body.appendChild(heart);
+    
+    setTimeout(() => heart.remove(), 2000);
+  }
+});
 </script>
 
 </body>
