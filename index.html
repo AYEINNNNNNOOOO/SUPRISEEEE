@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>💗 For You Munni</title>
+<title>💗 For Munni</title>
 
 <style>
 body {
   margin: 0;
   font-family: Arial;
-  overflow: hidden;
   background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+  overflow: hidden;
 }
 
 /* Pages */
@@ -48,25 +48,64 @@ button {
   color: black;
 }
 
-/* Letter box */
+/* 💌 Envelope */
+.envelope {
+  width: 180px;
+  height: 120px;
+  background: #ff4d6d;
+  position: relative;
+  cursor: pointer;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-weight: bold;
+  animation: float 2s infinite ease-in-out;
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-left: 90px solid transparent;
+  border-right: 90px solid transparent;
+  border-bottom: 70px solid #ff2e63;
+  transform-origin: top;
+  transition: 0.6s;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+/* 💌 Letter */
 .letter-box {
+  display: none;
   background: white;
   color: black;
   padding: 25px;
-  width: 75%;
+  width: 80%;
   border-radius: 15px;
-  display: none;
-  animation: open 1s ease forwards;
   max-height: 70vh;
   overflow-y: auto;
+  animation: pop 1s ease forwards;
 }
 
-@keyframes open {
-  from { transform: scale(0.5); opacity: 0; }
+@keyframes pop {
+  from { transform: scale(0.3); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
 }
 
-/* Canvas FX */
+/* Canvas */
 canvas {
   position: absolute;
   top: 0;
@@ -98,8 +137,14 @@ canvas {
   <h2>lysmmmm 💕</h2>
 </div>
 
-<!-- PAGE 4 -->
+<!-- PAGE 4 ENVELOPE -->
 <div class="page" id="p4">
+
+  <div class="envelope" id="envelope" onclick="openLetter()">
+    💌 Tap to open
+    <div class="flap"></div>
+  </div>
+
   <div class="letter-box" id="letter">
 
     <h2>💌 FOR YOU MUNNI 💗</h2>
@@ -107,26 +152,26 @@ canvas {
     <p>
       Omzeeee munnni 😛💋 lysmmmmmmmm 😻<br><br>
 
-      The day we started talking I didn't know I was gonna fall this deeply in love with you 🥹💋<br><br>
+      The day we started talking I didn't know I would fall this deeply in love with you 🥹💗<br><br>
 
-      I want you to know you can come to me whenever the world feels heavy 🥹🥀<br>
-      I will always be here for you no matter what 🥹💗<br><br>
+      You can always come to me when the world feels heavy 🥹💞<br>
+      I will always be here for you no matter what 💖<br><br>
 
-      I just wanna make you the happiest you have ever been 🥹😻<br>
+      I just want to make you the happiest girl ever 🥹😻<br>
       I miss you sooo muchhh 😭💗<br><br>
 
-      I love you more than words can explain 😩💞<br>
-      You are always on my mind 🥹✨<br>
-      You're only mine munni 🥹💋<br><br>
+      I love you more than words can explain 🥹💞<br>
+      You are always on my mind ✨<br>
+      You are my munni forever 🥹💋<br><br>
 
       <b>FOR YOU 💗:</b><br><br>
 
-      If you were the moon, I would be the closest star ✨<br>
+      If you were the moon, I would be your closest star ✨<br>
       If you were the sky, I would be every light 💫<br>
       If you were the ocean, I would be every wave 🌊<br>
-      If you were the night, I would be your stars 🌙<br>
+      If you were the night, I would be soft stars 🌙<br>
       If you were a dream, I would never wake up 💭<br>
-      If you were my world, I'd choose you always 🥹💞
+      If you were my world, I would choose you always 🥹💞
     </p>
 
   </div>
@@ -138,16 +183,19 @@ canvas {
 
 let size = 1;
 
+/* PAGE FLOW */
 function next(){
   document.getElementById("p1").classList.remove("active");
   document.getElementById("p2").classList.add("active");
 }
 
+/* NO → YES grows */
 function no(){
-  size += 0.35;
+  size += 0.4;
   document.getElementById("yesBtn").style.transform = `scale(${size})`;
 }
 
+/* YES → fireworks */
 function yes(){
   document.getElementById("p2").classList.remove("active");
   document.getElementById("p3").classList.add("active");
@@ -157,11 +205,20 @@ function yes(){
   setTimeout(() => {
     document.getElementById("p3").classList.remove("active");
     document.getElementById("p4").classList.add("active");
-    document.getElementById("letter").style.display = "block";
   }, 2500);
 }
 
-/* 🎆 FIREWORKS + CONFETTI */
+/* 💌 ENVELOPE OPEN */
+function openLetter(){
+  document.getElementById("envelope").classList.add("open");
+
+  setTimeout(() => {
+    document.getElementById("envelope").style.display = "none";
+    document.getElementById("letter").style.display = "block";
+  }, 800);
+}
+
+/* 🎆 FIREWORKS */
 const canvas = document.getElementById("fx");
 const ctx = canvas.getContext("2d");
 
@@ -171,12 +228,12 @@ canvas.height = window.innerHeight;
 let particles = [];
 
 function startFX(){
-  for(let i=0;i<250;i++){
+  for(let i=0;i<300;i++){
     particles.push({
       x: Math.random()*canvas.width,
       y: 0,
       speed: Math.random()*6+2,
-      color: ["#fff","#ff69b4","#ff1493","#ffd1dc"][Math.floor(Math.random()*4)]
+      color: ["#fff","#ff69b4","#ff1493","#ffd1dc","#ff4d6d"][Math.floor(Math.random()*5)]
     });
   }
   animate();
